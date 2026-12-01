@@ -192,11 +192,12 @@ impl CatalogManagerInner {
         degraded |= md_degraded;
 
         // 2. Refresh each registered VendorPlugin's upstream feed (if any)
-        let mut vendor_payloads: Vec<(
+        type VendorPayload = (
             Arc<dyn crate::vendors::VendorPlugin>,
             Option<String>,
             Option<String>,
-        )> = Vec::with_capacity(active_vendors.len());
+        );
+        let mut vendor_payloads: Vec<VendorPayload> = Vec::with_capacity(active_vendors.len());
 
         for vendor in active_vendors {
             if let Some(feed_spec) = vendor.upstream_feed() {
